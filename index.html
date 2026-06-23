@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Parent Quiz</title>
+    
+
+<div class="box">
+    <div id="quiz-screen">
+        <h1>Pet Parent Quiz 🐾</h1>
+        <div class="sub">What kind of pet parent are you?</div>
+        <div class="bar"><div class="prog" id="progress"></div></div>
+        <div class="q" id="q-text">Loading...</div>
+        <div class="opts" id="opts-box"></div>
+    </div>
+
+    <div id="res-screen" class="res">
+        <h2 style="text-align: center; margin: 0 0 15px 0;">Your vibe type! 🎉</h2>
+        <div class="card">
+            <div class="b-match" id="m-breed">BREED</div>
+            <div class="b-title" id="m-title">TITLE</div>
+            <p class="b-desc" id="m-desc">DESC</p>
+            <div class="grid">
+                ⚡ <strong>Obsession:</strong> <span id="m-obs"></span><br>
+                🤝 <strong>Social Level:</strong> <span id="m-social"></span>
+            </div>
+        </div>
+        <div class="pitch">
+            <strong>Now find matches for your pet!</strong> Download our app to reveal your pet's true personality profile, swipe on local playdates, and join blind dinners with 5 strangers and 2 pets!
+        </div>
+        <button class="cta" onclick="redirectToPack()">Join the Secret Pack ✨</button>
+
+    </div>
+</div>
+
+<style>
+    :root { --p: #ff6b6b; --s: #4ecdc4; --d: #2f3e46; --l: #f8f9fa; }
+    body { font-family: system-ui, sans-serif; background: var(--l); color: var(--d); margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .box { background: white; padding: 30px; border-radius: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.06); max-width: 460px; width: 100%; text-align: center; }
+    h1 { color: var(--p); margin: 0 0 5px 0; font-size: 24px; font-weight: 800; }
+    .sub { color: #6c757d; font-size: 13px; margin-bottom: 25px; }
+    .bar { height: 6px; background: #e9ecef; border-radius: 3px; margin-bottom: 25px; overflow: hidden; }
+    .prog { height: 100%; background: var(--s); width: 0%; transition: width 0.3s; }
+    .q { font-size: 17px; font-weight: 700; margin-bottom: 20px; text-align: left; line-height: 1.4; }
+    .opts { display: flex; flex-direction: column; gap: 10px; }
+    .btn { background: white; border: 2px solid #dee2e6; padding: 12px 16px; border-radius: 12px; cursor: pointer; font-size: 14px; text-align: left; font-weight: 500; color: var(--d); }
+    .btn:hover { border-color: var(--p); background: #fff5f5; }
+    .res { display: none; text-align: left; }
+    .card { background: linear-gradient(135deg, #fdfbf7, #f5f7fa); border: 2px dashed #dee2e6; padding: 20px; border-radius: 18px; margin: 20px 0; }
+    .b-match { color: var(--p); font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .b-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+    .b-desc { font-size: 13px; line-height: 1.5; color: #495057; margin-bottom: 15px; }
+    .grid { background: rgba(255,255,255,0.8); border: 1px solid rgba(0,0,0,0.05); padding: 12px; border-radius: 10px; font-size: 13px; line-height: 1.4; }
+    .pitch { background: #e8f7f6; padding: 15px; border-radius: 14px; font-size: 13px; line-height: 1.5; color: #2c6e69; border: 1px solid #cbeeed; margin-top: 20px; }
+    .cta { background: var(--p); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 15px; width: 100%; }
+</style>
+
+<script>
+    const questions = [
+        {
+            q: "You walk into a busy party. What's your first move?",
+            a: [
+                { text: "Chat and mingle with everyone instantly.", type: "A" },
+                { text: "Head directly to the snack table.", type: "B" },
+                { text: "Quietly judge everyone's outfits.", type: "C" },
+                { text: "Take over the circle with a dramatic story.", type: "D" },
+                { text: "Find a quiet balcony to stare outside.", type: "E" },
+                { text: "Anxiously look for the closest exit route.", type: "F" }
+            ]
+        },
+        {
+            q: "Pick a modern weekly lifestyle obsession:",
+            a: [
+                { text: "Planning park runs and outdoor group trips.", type: "A" },
+                { text: "Scrolling TikTok for hours ignoring chores.", type: "B" },
+                { text: "Organizing schedules and spreadsheets.", type: "C" },
+                { text: "Buying luxury iced coffee and trendy brunch.", type: "D" },
+                { text: "Bingeing crime shows in expensive pajamas.", type: "E" },
+                { text: "Overthinking texts and email threads.", type: "F" }
+            ]
+        },
+        {
+            q: "Your group chat is choosing a dinner spot. You are:",
+            a: [
+                { text: "The one yelling 'YES' without checking plans.", type: "A" },
+                { text: "The chill one saying 'Just send the location'.", type: "B" },
+                { text: "The strategist sending map links and reviews.", type: "C" },
+                { text: "The dramatic one complaining about vibes.", type: "D" },
+                { text: "The ghost leaving it on read forever.", type: "E" },
+                { text: "The anxious one panicking over parking.", type: "F" }
+            ]
+        },
+        {
+            q: "You accidentally drop your house keys. What do you do?",
+            a: [
+                { text: "Laugh out loud, grab them, and keep walking.", type: "A" },
+                { text: "Stare at them for 5 seconds before moving.", type: "B" },
+                { text: "Sigh deeply at the cruel laws of gravity.", type: "C" },
+                { text: "Gasp loudly like a major tragedy hit.", type: "D" },
+                { text: "Pick them up smoothly like nobody saw.", type: "E" },
+                { text: "Apologize instantly to the empty hallway.", type: "F" }
+            ]
+        },
+        {
+            q: "What is your absolute biggest toxic trait?",
+            a: [
+                { text: "Zero concept of personal space bubbles.", type: "A" },
+                { text: "Pure laziness saved by immaculate vibes.", type: "B" },
+                { text: "Needing to fix everyone's mistakes.", type: "C" },
+                { text: "Being aggressively dramatic over nothing.", type: "D" },
+                { text: "Total emotional unavailability by text.", type: "E" },
+                { text: "Creating imaginary problems by overthinking.", type: "F" }
+            ]
+        },
+        {
+            q: "Your dream weekend schedule looks like:",
+            a: [
+                { text: "A massive music festival or concert.", type: "A" },
+                { text: "Sleeping until 2 PM and ordering takeout.", type: "B" },
+                { text: "Deep cleaning my room and sorting clothes.", type: "C" },
+                { text: "A premium brunch and high-end shopping.", type: "D" },
+                { text: "A rainy day with absolute total isolation.", type: "E" },
+                { text: "A comforting, highly predictable routine.", type: "F" }
+            ]
+        },
+        {
+            q: "Choose your phone notification style:",
+            a: [
+                { text: "Replying in 2 seconds with 10 text bursts.", type: "A" },
+                { text: "Answering 3 days later with 'lol nice'.", type: "B" },
+                { text: "Exactly zero unread alerts. Clean setup.", type: "C" },
+                { text: "Sending chaotic 5-minute voice notes.", type: "D" },
+                { text: "Thousands of unread app notifications.", type: "E" },
+                { text: "Checking the screen every 30 seconds.", type: "F" }
+            ]
+        }
+    ];
+
+    const profiles = {
+        A: { breed: "Golden Retriever Energy 🐕", title: "The Enthusiastic Bestie", desc: "You have endless social battery. You want to make every daily task a group hang, treat acquaintances like lifelong soulmates, and ensure everyone is smiling.", obs: "Aggressive optimism and hyper group chats.", social: "⭐⭐⭐⭐⭐" },
+        B: { breed: "Orange Tabby Mindset 🐈", title: "The Zero-Thoughts Chaos Agent", desc: "Your vibes are flawless but your productivity is zero. You float on pure luck and routinely make everything a tomorrow problem.", obs: "Scrolling Reels and losing house keys.", social: "⭐⭐⭐" },
+        C: { breed: "Shiba Inu Standard 🐕‍🦺", title: "The Sharp Main Character", desc: "You rule with elite standards and precise judgment. You don't follow trends, you set parameters with clean organization and strict boundaries.", obs: "Correcting details and maintaining control.", social: "⭐⭐" },
+        D: { breed: "Ragdoll Cat Status 💅", title: "The Luxury Drama Queen", desc: "Minor daily setbacks are structured personal attacks. You live for premium aesthetic details, star treatment, and absolute undivided attention.", obs: "Iced coffees and long theatrical memos.", social: "⭐⭐⭐⭐" },
+        E: { breed: "French Bulldog Vibe 🐶", title: "The Clingy Roommate", desc: "You pretend to want personal space but panic if left alone. You love comfort food, heavy air conditioning, and complaining about exhaustion.", obs: "Napping deeply and constant reassurance.", social: "⭐⭐⭐⭐" },
+        F: { breed: "Black Cat Mystery 🐈‍⬛", title: "The Misunderstood Intellectual", desc: "You choose quiet, heavy personal boundaries, and deep peace. People confuse your quiet nature with moodiness, but you just hate basic small talk.", obs: "Canceling plans and sorting niche facts.", social: "⭐" }
+    };
+
+    let currentIdx = 0, scores = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+
+    function loadQuestion() {
+        if (currentIdx >= questions.length) { return showResult(); }
+        document.getElementById("progress").style.width = (currentIdx / questions.length) * 100 + "%";
+        const qData = questions[currentIdx];
+        document.getElementById("q-text").innerText = (currentIdx + 1) + ". " + qData.q;
+        const container = document.getElementById("opts-box");
+        container.innerHTML = "";
+        qData.a.forEach(ans => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = ans.text;
+            btn.onclick = function() { 
+                scores[ans.type]++; 
+                currentIdx++; 
+                loadQuestion(); 
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    function showResult() {
+        document.getElementById("quiz-screen").style.display = "none";
+        const topType = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+        const res = profiles[topType];
+        document.getElementById("m-breed").innerText = res.breed;
+        document.getElementById("m-title").innerText = res.title;
+        document.getElementById("m-desc").innerText = res.desc;
+        document.getElementById("m-obs").innerText = res.obs;
+        document.getElementById("m-social").innerText = res.social;
+        document.getElementById("res-screen").style.display = "block";
+    }
+
+    function redirectToPack() {
+        window.location.href = "https://amaze-unsalted-cadmium.ngrok-free.dev/?fbclid=PAVERFWASnOMBleHRuA2FlbQIxMABzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAafzihJQXCwSMpA42T9lx9v-F0r5stgKussRle65kpNs0c4mm9E1-9FlsBi1Tw_aem_pEXuDs9UuTMfTRfQAyW6_A";
+    }
+
+    loadQuestion();
+
+</script>
